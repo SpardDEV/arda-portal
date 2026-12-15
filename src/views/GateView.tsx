@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Eye, EyeOff, Flame, KeyRound, Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { EyeOfSauron } from '../components/EyeOfSauron';
 import { AmbientStage } from '../components/AmbientStage';
@@ -27,6 +27,24 @@ export function GateView({
   const [focused, setFocused] = useState(false);
   const [errorKey, setErrorKey] = useState(0);
   const [errorMsg, setErrorMsg] = useState('');
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const prefersReduced = useReducedMotion();
+  const staticMode = Boolean(paused || prefersReduced);
+
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    const sync = () => {
+      if (staticMode || document.hidden) {
+        vid.pause();
+      } else {
+        vid.play().catch(() => {});
+      }
+    };
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    return () => document.removeEventListener('visibilitychange', sync);
+  }, [staticMode]);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -56,11 +74,17 @@ export function GateView({
           height: 'max(100vh, calc(100vw * 9 / 16))',
         }}
       >
-        <img
-          src="art/barad-dur.jpg"
-          alt="Torre de Barad-dûr em Mordor"
+        <video
+          ref={videoRef}
+          src="art/barad-dur.mp4"
+          poster="art/barad-dur.jpg"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-label="Torre de Barad-dûr em Mordor"
           className="h-full w-full select-none object-fill"
-          draggable={false}
         />
         <EyeOfSauron focused={focused || pass.length > 0} errorKey={errorKey} paused={paused} />
       </div>

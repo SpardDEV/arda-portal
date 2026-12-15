@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowLeft,
   BookOpen,
@@ -57,6 +57,24 @@ export function RoomView({
   onToast,
 }: RoomViewProps) {
   const room = ROOMS.find((r) => r.id === roomId) ?? ROOMS[0];
+  const bgVideoRef = useRef<HTMLVideoElement>(null);
+  const prefersReduced = useReducedMotion();
+  const staticMode = Boolean(paused || prefersReduced);
+
+  useEffect(() => {
+    const vid = bgVideoRef.current;
+    if (!vid || room.id !== 'barad-dur') return;
+    const sync = () => {
+      if (staticMode || document.hidden) {
+        vid.pause();
+      } else {
+        vid.play().catch(() => {});
+      }
+    };
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    return () => document.removeEventListener('visibilitychange', sync);
+  }, [room.id, staticMode]);
 
   // Estado da Biblioteca (Valfenda)
   const [libArea, setLibArea] = useState<string>('todas');
@@ -109,12 +127,27 @@ export function RoomView({
       className="relative flex h-full w-full flex-col overflow-hidden bg-[#0a090c]"
     >
       {/* Fundo 16:9 da sala temática */}
-      <img
-        src={room.art}
-        alt={room.title}
-        className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover opacity-80"
-        draggable={false}
-      />
+      {room.id === 'barad-dur' ? (
+        <video
+          ref={bgVideoRef}
+          src="art/barad-dur.mp4"
+          poster="art/barad-dur.jpg"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-label={room.title}
+          className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover opacity-80"
+        />
+      ) : (
+        <img
+          src={room.art}
+          alt={room.title}
+          className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover opacity-80"
+          draggable={false}
+        />
+      )}
 
       {/* Camada de contraste para leitura confortável sobre a foto */}
       <div
