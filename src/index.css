@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #0a090c;
+  --bg-stone: #151311;
+  --bg-glass: rgba(14, 12, 11, 0.78);
+  --bg-glass-strong: rgba(12, 10, 9, 0.9);
+  --ink-parchment: #f2e7d2;
+  --ink-stone: #a89982;
+  --border-ember: rgba(214, 165, 76, 0.24);
+  --border-subtle: rgba(242, 231, 210, 0.12);
+  --gold: #d6a54c;
+  --fire: #ff6b1a;
+  --crimson: #dc3535;
+  --elven: #5eb8b0;
+  --emerald: #3c9c6b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--bg-obsidian);
+  color: var(--ink-parchment);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: "Cinzel", Georgia, serif;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+/* Esconde cursor nativo apenas em desktop quando cursor customizado está ativo */
+@media (pointer: fine) {
+  html.has-arda-cursor,
+  html.has-arda-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Scrollbar sutil alinhada ao tema escuro */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(10, 9, 12, 0.45);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(214, 165, 76, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(214, 165, 76, 0.5);
+}
+
+/* Animação discreta de gradiente/foco sem violar reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

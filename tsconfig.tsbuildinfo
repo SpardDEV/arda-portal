@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/ambientstage.tsx","./src/components/customcursor.tsx","./src/components/eyeofsauron.tsx","./src/components/soundengine.ts","./src/components/ui/primitives.tsx","./src/data/demodata.ts","./src/views/gateview.tsx","./src/views/mapview.tsx","./src/views/roomview.tsx"],"version":"5.9.3"}
